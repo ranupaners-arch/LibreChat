@@ -37,6 +37,7 @@ services:
       - type: bind
         source: ./.env
         target: /app/.env
+      - ../files/librechat.yaml:/app/librechat.yaml
       - ./images:/app/client/public/images
       - ./uploads:/app/uploads
       - ./logs:/app/logs

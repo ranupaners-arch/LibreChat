@@ -14,7 +14,6 @@ services:
     # Shutdown drains provider streams and finalizes runs for up to 60 s before force-exiting;
     # keep this above that budget (the Compose default is 10 s, which kills runs mid-drain).
     stop_grace_period: 75s
-    user: "${UID}:${GID}"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
@@ -63,7 +62,6 @@ services:
     container_name: chat-mongodb
     image: docker.io/library/mongo:8.0.20
     restart: always
-    user: "${UID}:${GID}"
     volumes:
       - ./data-node:/data/db
     command: mongod --noauth
@@ -71,7 +69,6 @@ services:
     container_name: chat-meilisearch
     image: docker.io/getmeili/meilisearch:v1.35.1
     restart: always
-    user: "${UID}:${GID}"
     environment:
       - MEILI_HOST=http://meilisearch:7700
       - MEILI_NO_ANALYTICS=true

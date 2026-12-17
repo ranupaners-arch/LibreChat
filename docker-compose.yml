@@ -37,10 +37,10 @@ services:
         source: ./.env
         target: /app/.env
       - ../files/librechat.yaml:/app/librechat.yaml
-      - ./images:/app/client/public/images
-      - ./uploads:/app/uploads
-      - ./logs:/app/logs
-      - ./skill:/app/skill
+      - librechat-images:/app/client/public/images
+      - librechat-uploads:/app/uploads
+      - librechat-logs:/app/logs
+      - librechat-skill:/app/skill
       - librechat-data:/app/data
   admin-panel:
     container_name: admin-panel
@@ -63,7 +63,7 @@ services:
     image: docker.io/library/mongo:8.0.20
     restart: always
     volumes:
-      - ./data-node:/data/db
+      - mongodb-data:/data/db
     command: mongod --noauth
   meilisearch:
     container_name: chat-meilisearch
@@ -74,7 +74,7 @@ services:
       - MEILI_NO_ANALYTICS=true
       - MEILI_MASTER_KEY=${MEILI_MASTER_KEY}
     volumes:
-      - ./meili_data_v1.35.1:/meili_data
+      - meili-data:/meili_data
   vectordb:
     container_name: vectordb
     image: docker.io/pgvector/pgvector:0.8.0-pg15-trixie

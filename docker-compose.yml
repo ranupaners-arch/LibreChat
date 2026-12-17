@@ -10,6 +10,7 @@ services:
       - mongodb
       - rag_api
     image: registry.librechat.ai/librechat-ai/librechat-dev:latest
+    user: "0:0"
     restart: always
     # Shutdown drains provider streams and finalizes runs for up to 60 s before force-exiting;
     # keep this above that budget (the Compose default is 10 s, which kills runs mid-drain).
@@ -61,6 +62,7 @@ services:
   mongodb:
     container_name: chat-mongodb
     image: docker.io/library/mongo:8.0.20
+    user: "0:0"
     restart: always
     volumes:
       - mongodb-data:/data/db
@@ -68,6 +70,7 @@ services:
   meilisearch:
     container_name: chat-meilisearch
     image: docker.io/getmeili/meilisearch:v1.35.1
+    user: "0:0"
     restart: always
     environment:
       - MEILI_HOST=http://meilisearch:7700

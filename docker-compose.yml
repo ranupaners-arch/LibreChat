@@ -40,7 +40,6 @@ services:
       - ../files/librechat.yaml:/app/librechat.yaml
       - librechat-images:/app/client/public/images
       - librechat-uploads:/app/uploads
-      - librechat-logs:/app/logs
       - librechat-skill:/app/skill
       - librechat-data:/app/data
   admin-panel:
